@@ -46,9 +46,10 @@ You will need Java 17, Maven and a running MySQL instance.
    export DB_URL="jdbc:mysql://localhost:3306/givegrid"
    export DB_USERNAME="your_mysql_username"
    export DB_PASSWORD="your_mysql_password"
+   export REMEMBER_ME_KEY="$(openssl rand -base64 32)"
    ```
 
-   On Windows PowerShell, use `$env:DB_URL`, `$env:DB_USERNAME` and `$env:DB_PASSWORD` instead.
+   On Windows PowerShell, set the equivalent values with `$env:DB_URL`, `$env:DB_USERNAME`, `$env:DB_PASSWORD` and `$env:REMEMBER_ME_KEY`.
 
 3. Start the application from the repository root:
 
@@ -62,9 +63,10 @@ Hibernate is configured to update the database schema at startup. For a producti
 
 ## Security notes
 
-- Database credentials are read from environment variables; never commit them to Git.
+- Database credentials and the remember-me signing key are read from environment variables; never commit them to Git.
 - If a credential has ever been committed, rotate it. Removing it from the latest version does not remove it from Git history.
-- Review authentication, authorization, CSRF protection and remember-me configuration before exposing the application to the public internet.
+- The current Spring Security configuration disables CSRF protection. Review and address this before exposing the application to the public internet.
+- Review authentication and authorization rules before a public deployment.
 
 ## Project status
 
