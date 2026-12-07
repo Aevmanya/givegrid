@@ -4,6 +4,14 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 
+# Environment files and local secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+application-secrets.properties
+*.log
+
 ### STS ###
 .apt_generated
 .classpath
@@ -31,3 +39,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
