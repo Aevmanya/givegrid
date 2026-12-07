@@ -1,5 +1,6 @@
 package com.GiveGrid.store.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -16,6 +17,9 @@ public class SecurityConfig {
     private final UserDetailsService userDetailsService;
     private final PasswordEncoder passwordEncoder;
     private final CustomLoginSuccessHandler successHandler;
+
+    @Value("${app.security.remember-me-key}")
+    private String rememberMeKey;
 
     public SecurityConfig(UserDetailsService userDetailsService,
                           PasswordEncoder passwordEncoder,
@@ -68,23 +72,20 @@ public class SecurityConfig {
                         .anyRequest().authenticated()
                 )
 
-                // LOGIN CONFIG
                 .formLogin(login -> login
                         .loginPage("/login")
                         .loginProcessingUrl("/login")
-                        .successHandler(successHandler)   // <-- REDIRECT BUYER/SELLER
+                        .successHandler(successHandler)
                         .failureUrl("/login?error=true")
                         .permitAll()
                 )
 
-                // REMEMBER-ME
                 .rememberMe(remember -> remember
                         .tokenValiditySeconds(60 * 60 * 24 * 30)
-                        .key("SUPER_SECRET_KEY_CHANGE_ME")
+                        .key(rememberMeKey)
                         .userDetailsService(userDetailsService)
                 )
 
-                // LOGOUT
                 .logout(logout -> logout
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/login?logout")
